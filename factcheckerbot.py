@@ -9,7 +9,7 @@ class myClient(discord.Client):
             return
     
         if (message.content.startswith("$testing")):
-            await message.channel.send("Yes ts (this) bot is working...")
+            await message.channel.send("This bot is working.")
         
         if (message.content.startswith("$factcheck")):
 
@@ -23,16 +23,6 @@ class myClient(discord.Client):
                     await message.reply(chunk)
             else:
                 await message.reply(factChecked)
-            
-        if (message.content.startswith("$genshin")):
-            try:
-                with open("derrick-rose-lmfao.gif", "rb") as f:
-                    gif_file = discord.File(f)
-                
-                await message.reply(file=gif_file)
-            
-            except FileNotFoundError:
-                await message.reply("Genshin is NOT better than Marvel Rivals")
     
 intents = discord.Intents.default()
 intents.message_content = True
